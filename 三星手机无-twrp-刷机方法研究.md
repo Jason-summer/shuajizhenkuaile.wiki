@@ -25,7 +25,7 @@ Android 10：Havoc、crDroid 等 gsi，基本上都可以日用，通病：MTP �
 
 Android 11：LineageOS（AndyYan 制作的）但是有些问题，一段时间（可能是过热）是，会造成内存 bug（也可能是过热保护，我不确定），例如酷安会卡顿后返回上一页，原神会画面卡住无响应；其他类原生只能**跨刷**，并且由于跨刷的缘故极其不稳定，容易卡死重启。通病同 Android 10。
 
-<img src="D:\Users\cATgRASS\Documents\搞机时刻\网页捕获_3-9-2021_85237_www.sxrom.com.jpeg" alt="网页捕获_3-9-2021_85237_www.sxrom.com" style="zoom:50%;" />
+![可供作为底包的三星系统](https://gitee.com/WhiteMountain/nothing-but-images/raw/master/shuajizhenkuaile/1080406_c440368a_4055_1898@1015x491.jpeg.m.jpg)
 
 关于系统固件（vender），因为三星的固件对于 bl 有限制，如果安装了最新版系统的话 bl 等级是 ZCU3，那么我们刷系统只能刷 bl 等级是这个的固件，这个等级的 Android 10 三星固件只有一个，就是最后一版 Android 10（港版系统我没试过）。你问为什么不用 Android 11（OneUI 3）作为底包？Well，是这样的，经过实测，三星的安卓 11 像是有什么大病，除了 Lineage 别的死活开不了。我怀疑 10 和 11 是两套逻辑。而且实测 vender 11 的 Recovery 很难打开，操作不当的情况下 Recovery 有几率死活打不开，所以建议以 vender 10 为底包并且刷 Android 11 的类原生。下面是所有的尝试，需要注意，实际的系统底包是 AP，另外三件套是配套环境。
 
@@ -99,7 +99,7 @@ Q＆A：
 1. 怎么找到合适我的设备的 GSI？要先了解你的设备类型，在酷安找到 Treble Check，看是否支持 Project Treble（简称 pt），以及无缝更新类型，可以在评论区闲逛看看，了解一下自己的设备可不可以、要用哪种。例如：对于三星 A6060，支持 pt，所以可刷 GSI；A/B 分区（有时写作 AB分区），而且有 System-as-root（简称 sar），所以用 AB 分区的包；CPU 是 `64-bit ARM`，综上对于 A60 我们要找 `arm64-ab` 或者 `arm64-bv` 的包。参考：[Andy Yan's personal builds // GSI - Browse /lineage-18.x at SourceForge.net](https://sourceforge.net/projects/andyyan-gsi/files/lineage-18.x/)
 2. 怎么判断一个自定义ROM的 GSI 能刷？多尝试，大不了再刷，大量事实（经验）证明：能用 7-zip 打开的镜像（`.img`）不是好镜像，因为都刷不进去，能刷进去的必定打不开（会提示什么头部错误尾部错误最好），好像是因为打包方式不同。要多找几个不同的人做的包，没准有的能开
 3. 怎么用 adb 传输文件？参考 [(2条消息) ADB放文件和取文件\adb push 、 adb pull_a754315344的博客-CSDN博客](https://blog.csdn.net/a754315344/article/details/107284231)，用`adb push`和`adb pull`，大文件可能需要传输到一定程度才显示百分比
-4. 我刷的系统没有 root 和 Magisk 怎么办？确实，我也有些迷惑，我只有一次尝试获得了带有 Magisk 和 root 的系统，其他时候都没有。我半夜一点研究出了类原生 root 方法：将打包出来的**类原生待刷包** `system.img.tar（伯）` 和**修补过的**三星 OneUI 的系统包 `magisk_patched-23000_NATAD.tar（甲）` 一起打开，将后者里面的 `boot.img` 拖进添加到 `system.img.tar（伯）` 里，得到 `system.img.tar（仲）` ，然后再修补一遍，得到新的包 `magisk_patched-23000_NATAD.tar（乙）` 再刷，就行了（多刷一遍嘛，有啥大不了）。理论上现在这个包应该已经自带 Magisk。（因为 Magisk 修补三星刷机包`.tar`文件时要用到 `boot.img`，所以直接修补 `system.img.tar（伯）` 是不行的）【文件顺序：伯仲叔/甲乙丙丁】![【流程图】获得有 root 的类原生](D:\Users\cATgRASS\Documents\搞机时刻\【流程图】获得有 root 的类原生.png)
+4. 我刷的系统没有 root 和 Magisk 怎么办？确实，我也有些迷惑，我只有一次尝试获得了带有 Magisk 和 root 的系统，其他时候都没有。我半夜一点研究出了类原生 root 方法：将打包出来的**类原生待刷包** `system.img.tar（伯）` 和**修补过的**三星 OneUI 的系统包 `magisk_patched-23000_NATAD.tar（甲）` 一起打开，将后者里面的 `boot.img` 拖进添加到 `system.img.tar（伯）` 里，得到 `system.img.tar（仲）` ，然后再修补一遍，得到新的包 `magisk_patched-23000_NATAD.tar（乙）` 再刷，就行了（多刷一遍嘛，有啥大不了）。理论上现在这个包应该已经自带 Magisk。（因为 Magisk 修补三星刷机包`.tar`文件时要用到 `boot.img`，所以直接修补 `system.img.tar（伯）` 是不行的）【文件顺序：伯仲叔/甲乙丙丁】![修补获得带有面具的类原生](https://gitee.com/WhiteMountain/nothing-but-images/raw/master/shuajizhenkuaile/1080406_a863d318_4055_1899@2432x702.png.m.jpg)
 5. phh 和 AndyYan 都是谁？phh 是研究刷机的大佬，大多数 GSI（尤其是类原生）都基于他的研究，他有一个 GitHub 仓库 [phhusson/treble_experimentations: Notes about tinkering with Android Project Treble (github.com)](https://github.com/phhusson/treble_experimentations)；AndyYan 也是大佬，在酷安有号，我的尝试是基于TA的理论而来的。总之整篇文章用到的所有东西都是大佬做出来的，除了我。
 6. 我要去哪里找类原生的 GSI？请翻到文章倒数第二部分【实验报告】。总就是往下翻。
 7. 有没有什么软件推荐？往上滑，看上面的【生物圈】章节。
