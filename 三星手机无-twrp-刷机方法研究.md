@@ -143,7 +143,7 @@ Q＆A：
 | OneUI Magisk (Android 10) | DotOS 5.0.0-1 (Android 11)  | Igor-s7 (amber)    | ✔    | ❌    | ✔    | ✔    | ✔    | ✔    | 无    | 您     | 好   | 引导 | 用   | 不了    | ⭕仅可调试 | 卡死重启        |
 | OneUI Magisk (Android 10) | amber-gsi (Android 11)      | Igor-s7 (amber)    | ✔    | ⭕    | ✔    | ✔    | ✔    | ✔    | ✔     | ✔      | ✔    | ✔    | ✔    | ✔       | ⭕仅可调试 | 配置过程艰难    |
 | OneUI Magisk (Android 10) | DotOS 5 (Android 11)        | Community          | ✔    | ⭕    | ✔    | ✔    | ✔    | ✔    | ✔     | ✔      | ✔    | ✔    | ✔    | ✔       | ⭕仅可调试 | 配置过程艰难    |
-| OneUI Magisk (Android 11) | LineageOS 18.1 (Android 11) | AndyYan            | ✔    | ❌    | ✔    | ✔    | ✔    | ✔    | 完美  | ✔      | ✔    | ✔    | ✔    | ✔无人脸 | ⭕仅可调试 | 内存bug仍然存在 |
+| OneUI Magisk (Android 11) | LineageOS 18.1 (Android 11) | AndyYan            | ✔    | ⭕    | ✔    | ✔    | ✔    | ✔    | 完美  | ✔      | ✔    | ✔    | ✔    | ✔无人脸 | ⭕仅可调试 | 内存bug仍然存在 |
 
 
 
