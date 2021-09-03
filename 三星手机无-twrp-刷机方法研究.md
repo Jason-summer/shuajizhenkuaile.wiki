@@ -3,6 +3,7 @@
 > 天翼云盘：https://cloud.189.cn/t/B7RRNrYNN36r (访问码:zpq3)
 >
 > 阿里网盘：https://www.aliyundrive.com/s/1Sy7nXXZMQH
+> 百度网盘: https://pan.baidu.com/s/1yGnmONhQmydZJVX1AG_WaQ 提取码: f87f
 
 
 
