@@ -3,6 +3,7 @@
 > 天翼云盘：https://cloud.189.cn/t/B7RRNrYNN36r (访问码:zpq3)
 >
 > 阿里网盘：https://www.aliyundrive.com/s/1Sy7nXXZMQH
+>
 > 百度网盘: https://pan.baidu.com/s/1yGnmONhQmydZJVX1AG_WaQ 提取码: f87f
 
 
@@ -91,6 +92,7 @@ Android 11：dotOS、PE、fluid 等等，理论上基于 phh 的系统都能开�
 6. 最高和最低亮度黑屏：去 phh 设置里 Samsung features→Enable extended brightness range 应该就行。为什么没有自动亮度？因为 A60 刀法精准，没有光线传感器，用相机感光。
 7. 我刷了带有 GApps 的系统，结果它跟我说系统未通过认证，还一直弹出新信息振动发出声音怎么办？参考[安装Google Play商店出现“此设备未经Play保护机制认证”问题_太平洋学习网|一个最全的javaweb,js,css,html5,csdn,android,linux的学习网站。 (tpyyes.com)](https://www.tpyyes.com/a/zawen/972.html)，登录[谷歌设备认证](https://www.google.com/android/uncertified/)，添加你的设备代码，然后**最好通过 Magisk 重启**一下手机。
 8. 还有很多奇奇怪怪的小 bug：去看看 phh 的设置能不能解决，实在不行去找模块刷。
+9. 要解决 Android 11 的 LineageOS 一段时间造成应用闪退、重启问题的问题，可看 [AndyYan 的图文](https://www.coolapk.com/feed/29067054?shareKey=YWM1N2FiNTlmYWEwNjEzMjQyZWE%7E&shareUid=1080406&shareFrom=com.coolapk.market_11.3)
 
 
 
@@ -101,9 +103,8 @@ Q＆A：
 3. 怎么用 adb 传输文件？参考 [(2条消息) ADB放文件和取文件\adb push 、 adb pull_a754315344的博客-CSDN博客](https://blog.csdn.net/a754315344/article/details/107284231)，用`adb push`和`adb pull`，大文件可能需要传输到一定程度才显示百分比
 4. 我刷的系统没有 root 和 Magisk 怎么办？确实，我也有些迷惑，我只有一次尝试获得了带有 Magisk 和 root 的系统，其他时候都没有。我半夜一点研究出了类原生 root 方法：将打包出来的**类原生待刷包** `system.img.tar（伯）` 和**修补过的**三星 OneUI 的系统包 `magisk_patched-23000_NATAD.tar（甲）` 一起打开，将后者里面的 `boot.img` 拖进添加到 `system.img.tar（伯）` 里，得到 `system.img.tar（仲）` ，然后再修补一遍，得到新的包 `magisk_patched-23000_NATAD.tar（乙）` 再刷，就行了（多刷一遍嘛，有啥大不了）。理论上现在这个包应该已经自带 Magisk。（因为 Magisk 修补三星刷机包`.tar`文件时要用到 `boot.img`，所以直接修补 `system.img.tar（伯）` 是不行的）【文件顺序：伯仲叔/甲乙丙丁】![修补获得带有面具的类原生](https://gitee.com/WhiteMountain/nothing-but-images/raw/master/shuajizhenkuaile/1080406_a863d318_4055_1899@2432x702.png.m.jpg)
 5. phh 和 AndyYan 都是谁？phh 是研究刷机的大佬，大多数 GSI（尤其是类原生）都基于他的研究，他有一个 GitHub 仓库 [phhusson/treble_experimentations: Notes about tinkering with Android Project Treble (github.com)](https://github.com/phhusson/treble_experimentations)；AndyYan 也是大佬，在酷安有号，我的尝试是基于TA的理论而来的。总之整篇文章用到的所有东西都是大佬做出来的，除了我。
-6. 我要去哪里找类原生的 GSI？请翻到文章倒数第二部分【实验报告】。总就是往下翻。
+6. 我要去哪里找类原生的 GSI？请翻到文章倒数第二部分【实验报告】。总之就是往下翻。其实可以选择带有 R Mod 字样的GSI，这意味着它们自带面具。
 7. 有没有什么软件推荐？往上滑，看上面的【生物圈】章节。
-
 
 
 【小白手把手＆用词讲解】我的用词可能很糟糕，为了防止大家看不懂或者搞混，所以希望大家都来看看：
